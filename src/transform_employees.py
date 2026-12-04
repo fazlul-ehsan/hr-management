@@ -112,9 +112,9 @@ print(hr_management_employees["JobRole"].value_counts())
 # Assign employees to HR Management hotel properties
 
 hotel_ids = [
-    "AH001", "AH002", "AH003", "AH004", "AH005",
-    "AH006", "AH007", "AH008", "AH009", "AH010",
-    "AH011", "AH012", "AH013", "AH014", "AH015"
+    "HM001", "HM002", "HM003", "HM004", "HM005",
+    "HM006", "HM007", "HM008", "HM009", "HM010",
+    "HM011", "HM012", "HM013", "HM014", "HM015"
 ]
 
 # Larger properties receive a larger share of employees
