@@ -143,6 +143,7 @@ The platform uses a fictional 15-hotel EMEA organisation to demonstrate how info
 - **scikit-learn** — preprocessing, logistic regression and model evaluation
 - **SQLite** — integrated HR data storage
 - **SQL** — recruitment, compliance and workforce risk analysis
+- **Streamlit / Plotly** — interactive management dashboard
 - **Power BI** — management dashboards and visualisation *(planned)*
 
 ## Repository Structure
@@ -170,13 +171,65 @@ hr-management/
 │   ├── 02_training_analysis.sql
 │   └── 03_attrition_analysis.sql
 │
-├── dashboard/               # Power BI development
-├── docs/                    # Project documentation
+├── dashboard/
+│   └── app.py               # Streamlit management dashboard
+├── docs/
+│   └── images/              # Dashboard screenshots
 ├── requirements.txt
 └── README.md
 ```
 
 Generated datasets and the local SQLite database are excluded from version control and can be recreated through the project scripts.
+
+## Dashboard
+
+An interactive Streamlit dashboard brings the recruitment, learning, compliance and attrition modules together in one place. Region and hotel filters apply across every tab.
+
+### Recruitment
+
+Hiring funnel, hire rate by source, monthly application volume and time-to-hire by hotel.
+
+![Recruitment tab](docs/images/recruitment.png)
+
+### Training & Compliance
+
+Compliance risk rate by hotel, and completion rates and scores by course category.
+
+![Training and compliance tab](docs/images/training-compliance.png)
+
+### Attrition Risk
+
+Distribution of predicted risk bands and high-risk share by hotel and department.
+
+![Attrition risk tab](docs/images/attrition-risk.png)
+
+### Compliance Actions
+
+Overdue mandatory training cases ranked by priority, with the recommended HR action and a CSV export.
+
+![Compliance actions tab](docs/images/compliance-actions.png)
+
+## Running the Project
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Build the data and database (run from the project root, in this order)
+python src/transform_employees.py
+python src/generate_hotels.py
+python src/generate_recruitment.py
+python src/generate_training.py
+python src/attrition_model.py
+python src/create_database.py
+python src/compliance_alerts.py
+
+# Launch the dashboard
+streamlit run dashboard/app.py
+```
+
+The dashboard opens at http://localhost:8501, with tabs for recruitment, training compliance, attrition risk and compliance actions, and filters by region and hotel.
 
 ## Author
 
